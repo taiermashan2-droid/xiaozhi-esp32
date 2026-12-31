@@ -67,8 +67,6 @@ void FaceDisplay::Update() {
     bool visible = enabled_ && status_allows_face_;
     if (visible != visible_) {
         visible_ = visible;
-        lv_display_set_rotation(lv_display_get_default(),
-                                visible ? LV_DISPLAY_ROTATION_90 : LV_DISPLAY_ROTATION_0);
         view_.SetVisible(visible);
     } else if (visible) {
         view_.SetVisible(true);  // Stay above anything the text UI has raised.

@@ -4,7 +4,7 @@
 #include "display/lcd_display.h"
 #include "face_view.h"
 
-// Qazrobot: a robot face over the normal text UI. The face is landscape, the text portrait.
+// Qazrobot: a robot face over the normal text UI. Both are shown in landscape.
 class FaceDisplay : public SpiLcdDisplay {
 public:
     FaceDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_handle_t panel, int width,
