@@ -1,0 +1,19 @@
+name: Pin test
+on:
+  push:
+    branches: [pin-test]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:release-v6.1
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py set-target esp32s3 build
+          idf.py merge-bin -o pintest.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pin-test
+          path: build/pintest.bin
