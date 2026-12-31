@@ -1,4 +1,4 @@
-name: Pin test
+name: Audio test
 on:
   push:
     branches: [pin-test]
@@ -12,8 +12,10 @@ jobs:
         run: |
           . $IDF_PATH/export.sh
           idf.py set-target esp32s3 build
-          idf.py merge-bin -o pintest-full.bin
+          idf.py merge-bin -o audio-test-full.bin
+          # The merged image must carry the application, unchanged, at 0x10000.
+          cmp -n "$(stat -c %s build/pintest.bin)" -i 65536:0 build/audio-test-full.bin build/pintest.bin
       - uses: actions/upload-artifact@v4
         with:
-          name: pin-test
-          path: build/pintest-full.bin
+          name: audio-test
+          path: build/audio-test-full.bin
