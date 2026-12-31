@@ -2,10 +2,9 @@
 #define FACE_DISPLAY_H
 
 #include "display/lcd_display.h"
+#include "face_view.h"
 
-#include <string>
-
-// Qazrobot: a full-screen robot face drawn over the normal text UI.
+// Qazrobot: a robot face over the normal text UI. The face is landscape, the text portrait.
 class FaceDisplay : public SpiLcdDisplay {
 public:
     FaceDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_handle_t panel, int width,
@@ -18,27 +17,14 @@ public:
     void SetFaceEnabled(bool enabled);
 
 private:
-    enum class Mood { kNormal, kHappy, kSurprised, kSleep, kSad, kThink };
-
-    lv_obj_t* face_ = nullptr;
-    lv_obj_t* eyes_[2] = {};
-    lv_obj_t* cheeks_[2] = {};
-    lv_obj_t* lids_[2] = {};
-    lv_obj_t* mouth_ = nullptr;
-    lv_obj_t* arc_ = nullptr;
-    lv_point_precise_t lid_points_[2][2] = {};
+    FaceView view_;
     lv_timer_t* timer_ = nullptr;
-    Mood mood_ = Mood::kNormal;
+    bool ready_ = false;
     bool enabled_ = true;
+    bool visible_ = false;
     bool status_allows_face_ = false;
-    bool speaking_ = false;
-    int tick_ = 0;
 
-    // The callers below must hold the display lock.
-    void Draw();
-    void DrawEyes(bool closed);
-    void DrawMouth();
-    void OnTick();
+    void Update();  // The caller must hold the display lock.
 };
 
 #endif  // FACE_DISPLAY_H
