@@ -11,7 +11,7 @@
 
 static int32_t buf[N];
 
-static i2s_chan_handle_t open_channel(i2s_port_t port, bool tx, int bclk, int ws, int data) {
+static i2s_chan_handle_t open_channel(int port, bool tx, int bclk, int ws, int data) {
     i2s_chan_handle_t handle;
     i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(port, I2S_ROLE_MASTER);
     chan.auto_clear = true;
