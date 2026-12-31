@@ -63,6 +63,8 @@ choice
         bool "Italian"
     config LANGUAGE_RU_RU
         bool "Russian"
+    config LANGUAGE_KK_KZ
+        bool "Kazakh"
     config LANGUAGE_AR_SA
         bool "Arabic"
     config LANGUAGE_HI_IN

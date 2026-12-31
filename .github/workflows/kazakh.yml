@@ -1,0 +1,30 @@
+name: Qazrobot firmware
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - kazakh-face
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          python scripts/build.py bread-compact-wifi-lcd --name bread-compact-wifi-lcd --language kk-KZ --wake-word wn9_computer_tts
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: qazrobot-firmware
+          path: build/merged-binary.bin
+          if-no-files-found: error
