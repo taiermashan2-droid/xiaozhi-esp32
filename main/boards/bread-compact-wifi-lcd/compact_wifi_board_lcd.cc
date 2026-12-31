@@ -1,6 +1,7 @@
 #include "wifi_board.h"
 #include "codecs/no_audio_codec.h"
 #include "display/lcd_display.h"
+#include "face_display.h"
 #include "system_reset.h"
 #include "application.h"
 #include "button.h"
@@ -63,7 +64,7 @@ class CompactWifiBoardLCD : public WifiBoard {
 private:
  
     Button boot_button_;
-    LcdDisplay* display_;
+    FaceDisplay* display_;
 
     void InitializeSpi() {
         spi_bus_config_t buscfg = {};
@@ -118,7 +119,7 @@ private:
 #ifdef  LCD_TYPE_GC9A01_SERIAL
         panel_config.vendor_config = &gc9107_vendor_config;
 #endif
-        display_ = new SpiLcdDisplay(panel_io, panel,
+        display_ = new FaceDisplay(panel_io, panel,
                                     DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
     }
 
@@ -136,6 +137,20 @@ private:
     // 物联网初始化，添加对 AI 可见设备
     void InitializeTools() {
         static LampController lamp(LAMP_GPIO);
+        McpServer::GetInstance().AddTool(
+            "self.screen.set_face_mode",
+            "Switch the screen between the robot face (two eyes and a mouth) and the text "
+            "chat view. `mode` is `face` or `text`. Use it when the user asks to show the "
+            "eyes or the face (қазақша: көзіңді көрсет), or to show text (мәтін режимі).",
+            PropertyList({Property("mode", kPropertyTypeString)}),
+            [this](const PropertyList& properties) -> ReturnValue {
+                auto mode = properties["mode"].value<std::string>();
+                if (mode != "face" && mode != "text") {
+                    return false;
+                }
+                display_->SetFaceEnabled(mode == "face");
+                return true;
+            });
     }
 
 public:
